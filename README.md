@@ -1,410 +1,384 @@
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
-# IAPR-2- Module 2 - FoC
-## 3. Implementation of programs using conditional statements.
-## 4. Implementation of programs using various control statements.
-# Ex.No:6
-  Build a C program to input a student’s marks in three subjects (Math, Science, and English). Calculate the average marks and determine the grade using nested if-else statements with safe floating-point comparisons based on the following grading criteria:
-    
-  A: 90 and above
-  
-  B: 75 to 89.99
-  
-  C: 50 to 74.99
-  
-  F: below 50
-  
-  The program should display the average marks up to two decimal places and the corresponding grade. 
-  
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
+# IAPR-3- Module 3 - FoC
+## 5. Implementation of one-dimensional array and multidimensional array.
+## 6. Implementation of string manipulation.
+# Ex.No:11
+  Formulate a C program to convert a given decimal number into its binary equivalent and display it.
 # Date : 
 # Aim:
- To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
+To formulate a C program to convert a decimal number into its binary equivalent and display it.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3: 
-  Declare float variables math, science, english to store marks of each subject.
+  Declare variables: num (input number), rem (remainder), binary[] (array to store binary digits), and loop counters i and k.
 ### Step 4: 
-  Declare a float variable average to store the average marks.
+  Read the decimal number from the user.
 ### Step 5: 
-  Prompt the user to enter marks for Math, Science, and English.
+  Initialize i = 0.
 ### Step 6: 
-  Read the input marks.
+  Repeat while num > 0:
+  Divide num by 2 and store the remainder in binary[i].
+  Increment i.
+  Update num = num / 2.
 ### Step 7: 
-  Calculate the average marks using the formula:
-   
-  average=(math + science + english​)/3.0f
+  Display the binary digits in reverse order (from i-1 down to 0).
 ### Step 8: 
-  Check if average is greater than or equal to 90.0f
-
-  If yes, print Grade A.
-
-  Else, proceed to Step 9.  
-### Step 9:
-  Check if average is greater than or equal to 75.0f
-
-  If yes, print Grade B.
-
-  Else, proceed to Step 10.
-### Step 10:
-  Check if average is greater than or equal to 50.0f
-
-  If yes, print Grade C.
-
-  Else, print Grade F.
-### Step 11:
-  Stop
+   Stop
 # Program:
-```
+#include <stdio.h>
 
-#include<stdio.h>
+int main() {
+    int num, binary[32], i = 0;
 
-int main()
-{
-    float math, science, english, average;
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
 
-    printf("Enter marks in Math, Science and English: ");
-    scanf("%f %f %f", &math, &science, &english);
-
-    average = (math + science + english) / 3.0f;
-
-    printf("Average Marks = %.2f\n", average);
-
-    if(average >= 90.0f)
-    {
-        printf("Grade = A");
-    }
-    else
-    {
-        if(average >= 75.0f)
-        {
-            printf("Grade = B");
-        }
-        else
-        {
-            if(average >= 50.0f)
-            {
-                printf("Grade = C");
-            }
-            else
-            {
-                printf("Grade = F");
-            }
-        }
+    if (num == 0) {
+        printf("Binary: 0\n");
+        return 0;
     }
 
-    return 0;
-}
-```
-# Output:
-
-<img width="1907" height="685" alt="image" src="https://github.com/user-attachments/assets/ac3f45ee-d218-4484-b9c5-82466f91c54f" />
-
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
-# IAPR-2- Module 2 - FoC
-# Ex.No:7
-  Develop a C program to display the multiplication table of a given number (15) up to 10.
-# Date : 
-# Aim:
- To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.
-### Step 3: 
-  Declare an integer variable number and initialize it with 15.
-### Step 4: 
-  Declare another integer variable i to use as a loop counter.
-### Step 5: 
-  Use a for loop to iterate from i = 1 to i = 10.
-  
-  In each iteration:
-  
-  a. Multiply number by i.
-  
-  b. Print the result in the format: number x i = result.
-### Step 6: 
-  Stop
-
-# Program:
-```
-#include<stdio.h>
-
-int main()
-{
-    int number = 15;
-    int i;
-
-    for(i = 1; i <= 10; i++)
-    {
-        printf("%d x %d = %d\n", number, i, number * i);
-    }
-
-    return 0;
-}
-```
-# Output:
-
-<img width="1917" height="607" alt="image" src="https://github.com/user-attachments/assets/1d3f90cb-0796-42fd-9619-1d9688af94d9" />
-
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
-# IAPR-2- Module 2 - FoC
-# Ex.No:8
-  Develop a C program to check whether a given number is prime or not.
-# Date : 
-# Aim:
- To develop a C program that determines whether an input number is a prime number using a while loop.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.
-### Step 3: 
-  Declare integer variables:
-  
-  n to store the number entered by the user.
-  
-  i to use as a counter (initialize to 2).
-  
-  f as a flag to indicate whether the number is divisible (initialize to 0).
-### Step 4: 
-  Read the value of n from the user.
-### Step 5: 
-  Use a while loop to iterate while i <= n-1:
-  
-  Check if n % i == 0:
-
-  If yes, set f = 1 (number is not prime) and break the loop.
-  
-  Increment i by 1.
-### Step 6: 
-  After the loop:
-  
-  If f == 0, print that the number is prime.
-  
-  Else, print that the number is not prime.
-### Step 7:   
-  Stop
-# Program:
-```
-#include<stdio.h>
-
-int main()
-{
-    int n, i = 2, f = 0;
-
-    printf("Enter a number: ");
-    scanf("%d", &n);
-
-    if(n <= 1)
-    {
-        f = 1;
-    }
-
-    while(i <= n - 1)
-    {
-        if(n % i == 0)
-        {
-            f = 1;
-            break;
-        }
+    int temp = num;
+    while (temp > 0) {
+        binary[i] = temp % 2;
+        temp /= 2;
         i++;
     }
 
-    if(f == 0)
-    {
-        printf("%d is a prime number", n);
+    printf("Binary: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
     }
-    else
-    {
-        printf("%d is not a prime number", n);
-    }
+    printf("\n");
 
     return 0;
 }
-```
-# Output:
 
-<img width="1917" height="697" alt="image" src="https://github.com/user-attachments/assets/056c871f-d158-4e7d-9923-2d9324dbe0f3" />
+# Output:
+Enter a decimal number: 25
+Binary: 11001
+
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
-# IAPR-2- Module 2 - FoC
-# Ex.No:9
-  Generate the C code to display the pattern below.  
- ``` 
- 12345  
- 2   4  
- 3   3  
- 4   2  
- 54321
- ```
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
+# IAPR-3- Module 3 - FoC
+# Ex.No:12
+  Develop a C program to read a matrix and find its saddle point. A saddle point is an element that is the minimum in its row and also the maximum in its column. If such an element exists, display its position and value.
 # Date : 
 # Aim:
- To build a C program that prints the required numeric pattern for a given value of n using nested loops.
+  To develop a C program that inputs a matrix, checks each row for its minimum element, verifies whether that element is also the maximum in its corresponding column, and displays the saddle point and its position if it exists.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3: 
-  Declare variables i, j, n, and k.
+ Declare variables i, j, k, m, min, max and a position array pos[2][2].
 ### Step 4: 
-  Read the value of n from the user.
+ Read the order of the square matrix m.
 ### Step 5: 
-  Set i = 1.
-### Step 6:  
-  Repeat the following steps until i > n:
-  
-  Step 6.1: For j from i to n, print j if i == 1 or j == i, otherwise print a space.
-  
-  Step 6.2: Set k = j - 2.
-  
-  Step 6.3: For j from 1 to i - 1, print k if i == n or j == i - 1, otherwise print a space.
-  
-  Step 6.4: Decrease k after each print.
-  
-  Step 6.5: Move to the next line.
-  
+ Declare an m × m matrix and read its elements.
+### Step 6: 
+ Display the matrix.
 ### Step 7: 
-  Increase i and repeat Step 6.
-### Step 8:   
+   For each row `i` from `0` to `m−1`:
+- **Step 7.1:** Set `min` as the first element of the row.  
+- **Step 7.2:** Scan the row to find its minimum element and store its position in `pos[0]`.  
+- **Step 7.3:** Let `j` be the column of this minimum element.  
+- **Step 7.4:** Set `max` as the first element of column `j`.  
+- **Step 7.5:** Scan column `j` to find its maximum element and store its position in `pos[1]`.  
+### Step 8: 
+  Check if the row minimum equals the column maximum:
+- If `min == max` **and their positions match**, then the element is a **saddle point**.
+- Print the saddle point value and its position.
+### Step 9: 
   Stop
 # Program:
-```
+#include <stdio.h>
 
-#include<stdio.h>
+int main() {
+    int rows, cols;
 
-int main()
-{
-    int i, j, n;
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
 
-    printf("Enter the value of n: ");
-    scanf("%d", &n);
+    int matrix[rows][cols];
 
-    for(i = 1; i <= n; i++)
-    {
-        for(j = 1; j <= n; j++)
-        {
-            if(i == 1)
-                printf("%d", j);
-            else if(i == n)
-                printf("%d", n - j + 1);
-            else if(j == 1)
-                printf("%d", i);
-            else if(j == n)
-                printf("%d", n - i + 1);
-            else
-                printf(" ");
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
         }
-        printf("\n");
+    }
+
+    int found = 0;
+
+    for (int i = 0; i < rows; i++) {
+        // Find the minimum element in the current row
+        int minRow = matrix[i][0];
+        for (int j = 1; j < cols; j++) {
+            if (matrix[i][j] < minRow) {
+                minRow = matrix[i][j];
+            }
+        }
+
+        // Check every occurrence of minRow in row i (handles duplicate row minimums)
+        for (int j = 0; j < cols; j++) {
+            if (matrix[i][j] == minRow) {
+                int isMaxInCol = 1;
+                for (int k = 0; k < rows; k++) {
+                    if (matrix[k][j] > minRow) {
+                        isMaxInCol = 0;
+                        break;
+                    }
+                }
+
+                if (isMaxInCol) {
+                    printf("Saddle point found at position (%d, %d) with value: %d\n", i, j, minRow);
+                    found = 1;
+                }
+            }
+        }
+    }
+
+    if (!found) {
+        printf("No saddle point found in the matrix.\n");
     }
 
     return 0;
 }
-```
+
+
 # Output:
-
-<img width="1917" height="700" alt="image" src="https://github.com/user-attachments/assets/30ecd8f3-f1ee-4cdd-975a-a50f04a268c0" />
-
+Enter number of rows and columns: 3 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+Saddle point found at position (2, 0) with value: 7
 # Result: 
-  Thus, the program was implemented and executed successfully, and the required output was obtained.
+Thus, the program was implemented and executed successfully, and the required output was obtained.
 
-  
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
-# IAPR-2- Module 2 - FoC
-# Ex.No:10
-  Generate the C code to display the pattern below.  
-  
- 0
- 
- 7  0  7
- 
- 6  7  0  7  6
- 
- 5  6  7  0  7  6  5
- 
- 4  5  6  7  0  7  6  5  4
- 
- 3  4  5  6  7  0  7  6  5  4  3
- 
- 2  3  4  5  6  7  0  7  6  5  4  3  2
- 
- 1  2  3  4  5  6  7  0  7  6  5  4  3  2  1
 
-# Aim: 
-  To formulate a C program to print a symmetric numeric pattern in which each row contains an increasing sequence of numbers from the row value up to 7, followed by 0 in the center, and then a decreasing sequence of numbers back to the row value.
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
+# IAPR-3- Module 3 - FoC
+# Ex.No:13
+  Formulate a C program to reverse a string entered by the user and display the reversed string.
+# Date : 
+# Aim:
+  To formulate a C program that reads a string from the user, reverses it, and prints the reversed string.
 # Algorithm:
 ### Step 1:
   Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3: 
-  Declare integer variables i and j.
+  Declare two character arrays: `s` to store the input string and `d` to store the reversed string.
 ### Step 4: 
-  Print 0 on the first line.
-### Step 5:
-  Set i = 7.
-### Step 6:
-   Repeat Steps 6.1 to 6.4 while `i >= 1`:
+  Read the string from the user using `scanf("%[^\n]s", s);`
+### Step 5: 
+  Find the length of the string `s` by traversing it until the null character `'\0'` is encountered.
+### Step 6: 
+  Initialize a counter `j` for the reversed string.
+### Step 7: 
+  Copy characters from the end of `s` to the beginning of `d` using a loop until all characters are copied in reverse order.
+### Step 8: 
+  Terminate the reversed string `d` with the null character `'\0'`.
+### Step 9: 
+  Print the reversed string.
+### Step 10: 
+  Stop
+# Program:
+#include <stdio.h>
+#include <string.h>
 
-   Step 6.1: For `j = i` to `7`, print `j`.
+int main() {
+    char str[100];
 
-   Step 6.2: Print `0` in the center.
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
 
-   Step 6.3: For `j = 7` down to `i`, print `j`.
+    // Remove the trailing newline character added by fgets, if present
+    str[strcspn(str, "\n")] = '\0';
 
-   Step 6.4: Move to the next line.
-### Step 7:
-  Decrease i by 1 and go back to Step 6.
+    int left = 0;
+    int right = strlen(str) - 1;
+
+    while (left < right) {
+        char temp = str[left];
+        str[left] = str[right];
+        str[right] = temp;
+        left++;
+        right--;
+    }
+
+    printf("Reversed string: %s\n", str);
+
+    return 0;
+}
+
+
+# Output:
+Enter a string: Hello World
+Reversed string: dlroW olleH
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
+
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
+# IAPR-3- Module 3 - FoC
+# Ex.No:14
+  Formulate a C program to count the frequency of each character in a given string and display the count of every character.
+# Date : 
+# Aim:
+  To formulate a C program that accepts a string from the user and calculates the frequency of each character in the string.
+# Algorithm:
+### Step 1:
+  Start
+### Step 2: 
+  Include the standard input-output library: #include<stdio.h>.
+### Step 3: 
+  Declare a character array `s[100]` to store the input string, an integer array `visited[256]` initialized to `0`, and variables `i`, `n`, and `count`.
+### Step 4: 
+  Read the string from the user using `scanf("%[^\n]", s);`
+### Step 5: 
+  Calculate the length of the string using `strlen(s)` and store it in `n`.
+### Step 6: 
+ For each character `s[i]` in the string (from `i = 0` to `n - 1`):
+ - If `visited[(unsigned char)s[i]] == 0` (character not yet counted):  
+  - Initialize `count = 0`.  
+  - Loop through the string again and increment `count` for every occurrence of `s[i]`.  
+  - Print `s[i]` and its count.  
+  - Set `visited[(unsigned char)s[i]] = 1` to mark it as counted.
+### Step 7: 
+  Repeat Step 6 for all characters.
 ### Step 8:
   Stop
 # Program:
-```
+#include <stdio.h>
+#include <string.h>
 
-#include<stdio.h>
+int main() {
+    char str[100];
+    int freq[256] = {0};
 
-int main()
-{
-    int i, j;
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
 
-    printf("0\n");
+    for (int i = 0; str[i] != '\0'; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
 
-    for(i = 7; i >= 1; i--)
-    {
-        for(j = i; j <= 7; j++)
-        {
-            printf("%d ", j);
+    printf("Character frequencies:\n");
+    for (int i = 0; str[i] != '\0'; i++) {
+        unsigned char ch = (unsigned char)str[i];
+        if (freq[ch] > 0) {
+            printf("'%c' : %d\n", ch, freq[ch]);
+            freq[ch] = 0;
         }
-
-        printf("0 ");
-
-        for(j = 7; j >= i; j--)
-        {
-            printf("%d ", j);
-        }
-
-        printf("\n");
     }
 
     return 0;
 }
-```
+
+
 # Output:
+Enter a string: programming
+Character frequencies:
+'p' : 1
+'r' : 2
+'o' : 1
+'g' : 2
+'a' : 1
+'m' : 2
+'i' : 1
+'n' : 1
 
-<img width="1912" height="690" alt="image" src="https://github.com/user-attachments/assets/2431d2ca-8346-47e5-bf40-36a705ea5dc5" />
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
 
-# Result:
-  Thus, the program was implemented and executed successfully, and the required output was obtained.
+
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M3
+# IAPR-3- Module 3 - FoC
+# Ex.No:15
+  Formulate a C program to remove duplicate words from a given string and display the string with only unique words.
+# Date : 
+# Aim:
+  To formulate a C program to remove duplicate words from a given string and display the string with only unique words.
+# Algorithm:
+### Step 1:
+  Start
+### Step 2: 
+  Include the standard input-output library: #include<stdio.h>.
+### Step 3: 
+  Declare a character array `str` to store the input string and a 2D array `words` to store individual words.
+### Step 4: 
+  Read the input string using `scanf("%[^\n]s", str);`
+### Step 5: 
+ Split the string into words:
+ - Traverse the string character by character.  
+ - When a space is encountered, terminate the current word with `'\0'` and move to the next row in `words`.  
+ - Otherwise, copy the character into the current word.
+### Step 6: 
+  Compare each word with all other words to detect duplicates:
+  - If a duplicate is found, mark it by setting the first character to `'\0'`.
+### Step 7: 
+  Print all words that are not marked as duplicates.
+### Step 8: 
+  Stop
+# Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    char words[50][50];
+    int wordCount = 0;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    char *token = strtok(str, " ");
+    while (token != NULL) {
+        int isDuplicate = 0;
+        for (int i = 0; i < wordCount; i++) {
+            if (strcmp(words[i], token) == 0) {
+                isDuplicate = 1;
+                break;
+            }
+        }
+
+        if (!isDuplicate) {
+            strcpy(words[wordCount], token);
+            wordCount++;
+        }
+
+        token = strtok(NULL, " ");
+    }
+
+    printf("String with unique words: ");
+    for (int i = 0; i < wordCount; i++) {
+        printf("%s", words[i]);
+        if (i < wordCount - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
+
+# Output:
+Enter a string: C is fun and C is powerful
+String with unique words: C is fun and powerful
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
 
